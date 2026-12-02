@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Premios Ramma | Votación oficial</title>
+
+<!-- Conexión con la hoja de estilos -->
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+    <h1>RAMMA</h1>
+    <p class="subtitle">🏆 PREMIOS RAMMA — VOTACIÓN OFICIAL</p>
+</header>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="contenido-principal">
+
+    <!-- SECCIÓN DE VOTACIÓN -->
+    <section class="votacion-albumes">
+
+        <h2 class="titulo-votacion">🏆 PREMIOS RAMMA</h2>
+
+        <p class="subtitulo-votacion">
+            VOTÁ POR TU ÁLBUM FAVORITO
+        </p>
+
+        <form id="form-votacion">
+
+            <!-- NOMBRE DEL VOTANTE -->
+            <fieldset class="campo-nombre">
+                <legend>Datos del participante</legend>
+
+                <label for="nombre">¿Cómo te llamás?</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Escribí tu nombre..."
+                    required
+                >
+            </fieldset>
+
+            <!-- SELECCIÓN DEL ÁLBUM -->
+            <fieldset class="seleccion-albumes">
+
+                <legend class="pregunta-votacion">
+                    ¿Cuál es el mejor álbum/ep de Ramma?
+                </legend>
+
+                <div class="opciones-albumes">
+
+                    <label class="tarjeta-voto">
+                        <input type="radio" name="album" value="Incrédulo" required>
+                        <img src="imagenes/incredulo.jpg" alt="Portada de Incrédulo">
+                        <span>INCRÉDULO</span>
+                    </label>
+
+                    <label class="tarjeta-voto">
+                        <input type="radio" name="album" value="Intrépido">
+                        <img src="imagenes/intrepido.jpg" alt="Portada de Intrépido">
+                        <span>INTRÉPIDO</span>
+                    </label>
+
+                    <label class="tarjeta-voto">
+                        <input type="radio" name="album" value="Trip">
+                        <img src="imagenes/trip.jpg" alt="Portada de Trip">
+                        <span>TRIP</span>
+                    </label>
+
+                    <label class="tarjeta-voto">
+                        <input type="radio" name="album" value="Inmortal">
+                        <img src="imagenes/inmortal.jpg" alt="Portada de Inmortal">
+                        <span>INMORTAL</span>
+                    </label>
+
+                    <label class="tarjeta-voto">
+                        <input type="radio" name="album" value="Trip 2">
+                        <img src="imagenes/trip2.jpg" alt="Portada de Trip 2">
+                        <span>TRIP 2</span>
+                    </label>
+
+                    <label class="tarjeta-voto">
+                        <input type="radio" name="album" value="El Trap Lo Merece">
+                        <img src="imagenes/el trap lo merece.jpg" alt="Portada de El Trap Lo Merece">
+                        <span>EL TRAP LO MERECE</span>
+                    </label>
+
+                    <label class="tarjeta-voto">
+                        <input type="radio" name="album" value="RV">
+                        <img src="imagenes/rv.jpg" alt="Portada de RV">
+                        <span>RV</span>
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <!-- BOTÓN DE ENVÍO -->
+            <button type="submit" class="boton-votar">
+                ENVIAR MI VOTO
+            </button>
+
+            <!-- MENSAJE DE CONFIRMACIÓN -->
+            <p id="mensaje-voto" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer>
+    <p>© 2026 — PREMIOS RAMMA | VOTACIÓN DE FANS</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+    const formulario = document.getElementById("form-votacion");
+    const mensaje = document.getElementById("mensaje-voto");
+
+    formulario.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const nombre = document.getElementById("nombre").value.trim();
+
+        const albumSeleccionado = document.querySelector(
+            'input[name="album"]:checked'
+        );
+
+        if (!nombre || !albumSeleccionado) {
+            mensaje.textContent = "Completá tu nombre y seleccioná un álbum.";
+            return;
+        }
+
+        const album = albumSeleccionado.value;
+
+        mensaje.textContent =
+            "¡Gracias, " + nombre + "! Tu voto por " + album + " fue registrado.";
+
+        formulario.reset();
+
+    });
+</script>
+
+</body> 
+</html>

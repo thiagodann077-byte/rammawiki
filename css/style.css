@@ -1,0 +1,929 @@
+
+
+/* ==========================================
+   1. CONFIGURACIÓN GENERAL
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 30px 15px;
+}
+
+
+/* ==========================================
+   2. TÍTULOS GENERALES
+========================================== */
+/* ==========================================
+   TIPOGRAFÍA GENERAL DE RAMMA
+   Berkshire Swash para todos los títulos
+   y elementos, excepto los párrafos
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap');
+/* Fuente principal */
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Todos los títulos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Berkshire Swash', cursive;
+}
+
+/* Nombres de los álbumes */
+.nombre-album {
+    font-family: 'Berkshire Swash', cursive;
+}
+
+/* Botones del carrusel */
+.boton-carrusel {
+    font-family: 'Berkshire Swash', cursive;
+}
+
+/* Citas */
+blockquote {
+    font-family: 'Berkshire Swash', cursive;
+}
+
+/* Entrevistas */
+.entrevistas,
+.entrevistas a {
+    font-family: 'Berkshire Swash', cursive;
+}
+
+/* Subtítulos */
+.subtitle {
+    font-family: 'Berkshire Swash', cursive;
+}
+
+/* Los párrafos mantienen Arial */
+p {
+    font-family: Arial, sans-serif;
+}
+
+/* ==========================================
+   3. CONTENEDOR PRINCIPAL
+   EVITA QUE LA BIOGRAFÍA QUEDE AL COSTADO
+========================================== */
+
+.contenido-principal {
+
+    display: flex;
+
+    /* Elementos uno debajo del otro */
+    flex-direction: column;
+
+    /* Centra el contenido */
+    align-items: center;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    gap: 20px;
+
+}
+
+
+/* ==========================================
+   4. CONTENEDOR DEL CARRUSEL
+========================================== */
+
+.carrusel-contenedor {
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 30px auto;
+
+}
+
+
+/* ==========================================
+   5. CARRUSEL TIPO SLIDE
+========================================== */
+
+.carrusel {
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    flex-wrap: nowrap;
+
+    /* Ocupa el espacio disponible */
+    flex: 1;
+
+    min-width: 0;
+
+    /* Desplazamiento horizontal */
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+
+    /* Efecto de diapositivas */
+    scroll-snap-type: x mandatory;
+
+    scroll-padding: 10px;
+
+    /* Oculta la barra */
+    scrollbar-width: none;
+
+    gap: 25px;
+
+    padding: 25px 10px;
+
+}
+
+.carrusel::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   6. TARJETAS DE LOS ÁLBUMES
+========================================== */
+
+.elemento {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    /* Tamaño de cada portada */
+    flex: 0 0 200px;
+
+    width: 200px;
+
+    height: 200px;
+
+    background: #160000;
+
+    border: 2px solid #a80000;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow: 0 0 12px #a8000055;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+    /* Cada tarjeta funciona como un slide */
+    scroll-snap-align: center;
+
+    scroll-snap-stop: always;
+
+}
+
+
+/* ==========================================
+   7. IMÁGENES DEL CARRUSEL
+========================================== */
+
+.elemento img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.4s ease;
+
+}
+
+
+/* ==========================================
+   8. EFECTO HOVER DE LAS IMÁGENES
+   AGRANDA LA PORTADA AL PASAR EL CURSOR
+========================================== */
+
+.elemento:hover {
+
+    border-color: #ff5555;
+
+    box-shadow: 0 0 25px #ff000099;
+
+    transform: scale(1.05);
+
+}
+
+.elemento:hover img {
+
+    transform: scale(1.12);
+
+}
+
+
+/* ==========================================
+   9. NOMBRES DE LOS ÁLBUMES
+========================================== */
+
+.nombre-album {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 100%;
+
+    padding: 15px 5px;
+
+    background: #000000e8;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    /* Inicialmente permanece oculto */
+    opacity: 0;
+
+    transform: translateY(100%);
+
+    transition: 0.3s ease;
+
+}
+
+
+/* Aparece el nombre cuando pasamos el cursor */
+
+.elemento:hover .nombre-album {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+
+/* ==========================================
+   10. BOTONES DEL CARRUSEL
+========================================== */
+
+.boton-carrusel {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex: 0 0 45px;
+
+    width: 45px;
+
+    height: 45px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    background: #ac0000;
+
+    border: 2px solid #ff3030;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+}
+
+.boton-carrusel:hover {
+
+    background: #ff2020;
+
+    box-shadow: 0 0 15px #ff000099;
+
+    transform: scale(1.1);
+
+}
+
+
+/* ==========================================
+   11. BIOGRAFÍA DE RAMMA
+========================================== */
+
+.biografia-ramma {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: #151515;
+
+    color: #eee;
+
+    border: 1px solid #333;
+
+    border-radius: 15px;
+
+    line-height: 1.8;
+
+    box-shadow: 0 0 20px #a8000022;
+
+    float: none;
+
+    position: relative;
+
+}
+
+
+/* TÍTULO DE LA BIOGRAFÍA */
+
+.biografia-ramma h1 {
+
+    display: block;
+
+    width: 100%;
+
+    color: #ff2929;
+
+    text-align: center;
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* SUBTÍTULOS */
+
+.biografia-ramma h2 {
+
+    display: block;
+
+    width: 100%;
+
+    color: #ff4444;
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    margin-bottom: 15px;
+
+}
+
+
+/* PÁRRAFOS */
+
+.biografia-ramma p {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    margin-bottom: 18px;
+
+    text-align: justify;
+
+    float: none;
+
+}
+
+
+/* ==========================================
+   12. CITAS DESTACADAS
+========================================== */
+
+.biografia-ramma blockquote {
+
+    display: block;
+
+    width: 100%;
+
+    border-left: 4px solid #a80000;
+
+    padding: 10px 20px;
+
+    color: #ff7777;
+
+    font-style: italic;
+
+    background: #222;
+
+    border-radius: 8px;
+
+    margin: 20px 0;
+
+}
+
+
+/* ==========================================
+   13. ENTREVISTAS
+========================================== */
+
+.entrevistas {
+
+    display: block;
+
+    width: 100%;
+
+    padding-left: 25px;
+
+}
+
+.entrevistas li {
+
+    margin-bottom: 12px;
+
+}
+
+.entrevistas a {
+
+    color: #ff5555;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+
+}
+
+.entrevistas a:hover {
+
+    color: #ff9999;
+
+    text-decoration: underline;
+
+}
+
+
+/* ==========================================
+   14. ADAPTACIÓN PARA CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+
+        padding: 15px 10px;
+
+    }
+
+    h1 {
+
+        font-size: 28px;
+
+    }
+
+    .contenido-principal {
+
+        gap: 10px;
+
+    }
+
+    .carrusel-contenedor {
+
+        gap: 5px;
+
+    }
+
+    .carrusel {
+
+        justify-content: flex-start;
+
+        gap: 15px;
+
+        padding: 20px 5px;
+
+    }
+
+    .elemento {
+
+        flex-basis: 160px;
+
+        width: 160px;
+
+        height: 160px;
+
+    }
+
+    .boton-carrusel {
+
+        flex-basis: 35px;
+
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 17px;
+
+    }
+
+    .biografia-ramma {
+
+        padding: 20px;
+
+        margin: 20px auto;
+
+    }
+
+    .biografia-ramma h1 {
+
+        font-size: 25px;
+
+    }
+
+    .biografia-ramma h2 {
+
+        font-size: 20px;
+
+    }
+
+    .biografia-ramma p {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+
+/* =================================
+   FUENTE GENERAL: BERKSHIRE SWASH
+   ================================= */
+
+/* Todos los textos usan Berkshire Swash */
+body,
+body * {
+    font-family: 'Berkshire Swash', cursive !important;
+}
+
+/* Los párrafos mantienen Arial */
+p,
+p * {
+    font-family: Arial, sans-serif !important;
+}
+
+
+
+
+
+/* ======================================
+   PREMIOS RAMMA - FORMULARIO DE VOTACIÓN
+====================================== */
+
+/* Contenedor principal */
+.votacion-albumes {
+    width: 100%;
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 35px 25px;
+
+    background: #111;
+    border: 2px solid #a00000;
+    border-radius: 15px;
+
+    text-align: center;
+    box-shadow: 0 0 20px rgba(180, 0, 0, 0.2);
+}
+
+/* Título principal */
+.titulo-votacion {
+    color: #e00000;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+/* Subtítulo */
+.subtitulo-votacion {
+    color: white;
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+/* Campo del nombre */
+.campo-nombre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.campo-nombre label {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.campo-nombre input {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px;
+    border: 1px solid #a00000;
+    border-radius: 8px;
+
+    background: #222;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.campo-nombre input:focus {
+    border-color: red;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+
+/* Pregunta */
+.pregunta-votacion {
+    color: white;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+/* Cuadrícula de álbumes */
+.opciones-albumes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+/* Tarjetas individuales */
+.tarjeta-voto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 12px;
+    background: #1c1c1c;
+    border: 2px solid transparent;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Oculta el botón de selección original */
+.tarjeta-voto input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Portadas */
+.tarjeta-voto img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+
+    transition: 0.3s ease;
+}
+
+/* Nombre del álbum */
+.tarjeta-voto span {
+    color: white;
+    font-size: 16px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Efecto al pasar el mouse */
+.tarjeta-voto:hover {
+    transform: translateY(-6px);
+    border-color: #a00000;
+}
+
+.tarjeta-voto:hover img {
+    transform: scale(1.04);
+}
+
+/* Álbum seleccionado */
+.tarjeta-voto:has(input:checked) {
+    border-color: red;
+    background: #350000;
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.4);
+}
+
+.tarjeta-voto:has(input:checked) span {
+    color: #ff3333;
+}
+
+/* Botón de votar */
+.boton-votar {
+    padding: 15px 45px;
+
+    background: #b00000;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.boton-votar:hover {
+    background: red;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+
+/* Mensaje después de votar */
+#mensaje-voto {
+    color: #ff3333;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+/* ======================================
+   DISEÑO RESPONSIVE PARA CELULARES
+====================================== */
+
+@media (max-width: 768px) {
+
+    .opciones-albumes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .titulo-votacion {
+        font-size: 29px;
+    }
+
+    .pregunta-votacion {
+        font-size: 20px;
+    }
+
+    .tarjeta-voto span {
+        font-size: 13px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .opciones-albumes {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .votacion-albumes {
+        padding: 20px 12px;
+    }
+
+}
+
+
+
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    width: 100%;
+    background-color: #111;
+    color: white;
+    padding: 40px 8% 20px;
+    margin-top: 60px;
+    box-sizing: border-box;
+}
+
+/* Contenido principal del footer */
+.footer-contenido {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 30px;
+}
+
+/* Secciones */
+.footer-seccion {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Títulos */
+.footer-seccion h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.footer-seccion h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Textos */
+.footer-seccion p {
+    font-size: 14px;
+    color: #bdbdbd;
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+/* Parte inferior */
+.footer-final {
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-final p {
+    font-size: 12px;
+    color: #888;
+    margin: 0;
+}
+
+/* Responsive para celulares */
+@media (max-width: 600px) {
+
+    .footer-contenido {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .footer-final {
+        flex-direction: column;
+        text-align: center;
+         
+    }
+}
+.link_form{
+        font-color: #a80000;
+        text-decoration: none;
+    }
+    
